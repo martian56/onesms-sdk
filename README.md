@@ -1,13 +1,16 @@
 # onesms-sdk
 
 [![CI](https://github.com/martian56/onesms-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/martian56/onesms-sdk/actions/workflows/ci.yml)
+[![Docs](https://img.shields.io/badge/docs-mkdocs--material-teal.svg)](https://martian56.github.io/onesms-sdk/)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 A typed Python client for the [1sms.az](https://1sms.az) SMS API, with both
 synchronous and asynchronous interfaces.
 
-Full API reference: https://1sms.az/api-docs
+Documentation: https://martian56.github.io/onesms-sdk/
+
+1sms.az API reference: https://1sms.az/api-docs
 
 ## Features
 
