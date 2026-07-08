@@ -1,8 +1,7 @@
 # onesms-sdk
 
 [![CI](https://github.com/martian56/onesms-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/martian56/onesms-sdk/actions/workflows/ci.yml)
-[![PyPI](https://img.shields.io/pypi/v/onesms-sdk.svg)](https://pypi.org/project/onesms-sdk/)
-[![Python](https://img.shields.io/pypi/pyversions/onesms-sdk.svg)](https://pypi.org/project/onesms-sdk/)
+[![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 A typed Python client for the [1sms.az](https://1sms.az) SMS API, with both
@@ -28,8 +27,16 @@ Full API reference: https://1sms.az/api-docs
 
 ## Installation
 
+Install directly from the repository:
+
 ```bash
-pip install onesms-sdk
+pip install git+https://github.com/martian56/onesms-sdk.git
+```
+
+Or add it to a `uv` project:
+
+```bash
+uv add git+https://github.com/martian56/onesms-sdk.git
 ```
 
 ## Quickstart
