@@ -36,6 +36,9 @@ dev = [
     "mypy>=1.8",
     "ruff>=0.6",
 ]
+docs = [
+    "mkdocs-material>=9.5",
+]
 
 [build-system]
 requires = ["hatchling"]

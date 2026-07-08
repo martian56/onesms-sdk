@@ -1,0 +1,81 @@
+site_name: onesms-sdk
+site_description: A typed Python client for the 1sms.az SMS API, with sync and async interfaces.
+site_url: https://martian56.github.io/onesms-sdk/
+repo_url: https://github.com/martian56/onesms-sdk
+repo_name: martian56/onesms-sdk
+copyright: Released under the MIT License
+
+theme:
+  name: material
+  icon:
+    logo: material/message-processing-outline
+    repo: fontawesome/brands/github
+  font:
+    text: Inter
+    code: JetBrains Mono
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: teal
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: teal
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.instant
+    - navigation.instant.progress
+    - navigation.tracking
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - search.share
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+
+nav:
+  - Home: index.md
+  - Installation: installation.md
+  - Quickstart: quickstart.md
+  - Guide:
+      - Sending messages: guide/sending-messages.md
+      - Delivery status: guide/delivery-status.md
+      - Errors: guide/errors.md
+      - Retries and idempotency: guide/retries.md
+      - Async client: guide/async.md
+      - Webhooks: guide/webhooks.md
+  - API reference: reference.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences
+  - pymdownx.details
+  - pymdownx.tabbed:
+      alternate_style: true
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/martian56/onesms-sdk
