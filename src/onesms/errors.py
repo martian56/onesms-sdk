@@ -63,9 +63,7 @@ class InsufficientBalanceError(OneSmsAPIError):
         error_code: str | None = None,
         payload: dict[str, Any] | None = None,
     ) -> None:
-        super().__init__(
-            message, status_code=status_code, error_code=error_code, payload=payload
-        )
+        super().__init__(message, status_code=status_code, error_code=error_code, payload=payload)
         self.required = _as_int(self.payload.get("required"))
         self.balance = _as_int(self.payload.get("balance"))
 
@@ -80,9 +78,7 @@ class RateLimitError(OneSmsAPIError):
         payload: dict[str, Any] | None = None,
         retry_after: float | None = None,
     ) -> None:
-        super().__init__(
-            message, status_code=status_code, error_code=error_code, payload=payload
-        )
+        super().__init__(message, status_code=status_code, error_code=error_code, payload=payload)
         self.retry_after = retry_after
 
 
@@ -95,9 +91,7 @@ class ServerError(OneSmsAPIError):
         error_code: str | None = None,
         payload: dict[str, Any] | None = None,
     ) -> None:
-        super().__init__(
-            message, status_code=status_code, error_code=error_code, payload=payload
-        )
+        super().__init__(message, status_code=status_code, error_code=error_code, payload=payload)
         self.msm_errno = _as_int(self.payload.get("msmErrno"))
         self.msm_err_text = _as_str(self.payload.get("msmErrText"))
         self.hint = _as_str(self.payload.get("hint"))
