@@ -1,10 +1,14 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import datetime
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
+from onesms._parsing import parse_datetime as _parse_datetime
+from onesms._parsing import to_int, to_int_or_none, to_str, to_str_tuple
 from onesms.enums import DeliveryStatus, delivery_status, is_final_status
+
+if TYPE_CHECKING:
+    from datetime import datetime
 
 
 @dataclass(frozen=True)
@@ -31,7 +35,7 @@ class Balance:
     def from_payload(cls, data: dict[str, Any]) -> Balance:
         apis = data.get("apis")
         return cls(
-            balance=_int(data.get("balance")),
+            balance=to_int(data.get("balance")),
             apis=ApiPermissions.from_payload(apis if isinstance(apis, dict) else {}),
         )
 
@@ -47,9 +51,9 @@ class OtpResult:
     def from_payload(cls, data: dict[str, Any]) -> OtpResult:
         return cls(
             success=bool(data.get("success")),
-            message_id=_str(data.get("messageId")),
-            cost=_int(data.get("cost")),
-            balance=_int(data.get("balance")),
+            message_id=to_str(data.get("messageId")),
+            cost=to_int(data.get("cost")),
+            balance=to_int(data.get("balance")),
         )
 
 
@@ -60,7 +64,7 @@ class RejectedRecipient:
 
     @classmethod
     def from_payload(cls, data: dict[str, Any]) -> RejectedRecipient:
-        return cls(number=_str(data.get("number")), reason=_str(data.get("reason")))
+        return cls(number=to_str(data.get("number")), reason=to_str(data.get("reason")))
 
 
 @dataclass(frozen=True)
@@ -91,15 +95,15 @@ class SendResult:
         task_id = data.get("taskId")
         return cls(
             success=bool(data.get("success")),
-            requested_count=_int(data.get("requestedCount")),
-            sent_count=_int(data.get("sentCount")),
-            failed_count=_int(data.get("failedCount")),
-            cost=_int(data.get("cost")),
-            balance=_int(data.get("balance")),
+            requested_count=to_int(data.get("requestedCount")),
+            sent_count=to_int(data.get("sentCount")),
+            failed_count=to_int(data.get("failedCount")),
+            cost=to_int(data.get("cost")),
+            balance=to_int(data.get("balance")),
             rejected=rejected,
-            message_ids=_str_tuple(data.get("messageIds")),
+            message_ids=to_str_tuple(data.get("messageIds")),
             task_id=task_id if isinstance(task_id, str) else None,
-            refunded=_int_or_none(data.get("refunded")),
+            refunded=to_int_or_none(data.get("refunded")),
         )
 
 
@@ -121,9 +125,9 @@ class MessageStatus:
     @classmethod
     def from_payload(cls, data: dict[str, Any]) -> MessageStatus:
         return cls(
-            message_id=_str(data.get("messageId")),
-            status_code=_int(data.get("statusCode")),
-            status_text=_str(data.get("statusText")),
+            message_id=to_str(data.get("messageId")),
+            status_code=to_int(data.get("statusCode")),
+            status_text=to_str(data.get("statusText")),
             date=_parse_datetime(data.get("date")),
         )
 
@@ -147,10 +151,10 @@ class RecipientStatus:
     @classmethod
     def from_payload(cls, data: dict[str, Any]) -> RecipientStatus:
         return cls(
-            message_id=_str(data.get("messageId")),
-            phone=_str(data.get("phone")),
-            status_code=_int(data.get("statusCode")),
-            status_text=_str(data.get("statusText")),
+            message_id=to_str(data.get("messageId")),
+            phone=to_str(data.get("phone")),
+            status_code=to_int(data.get("statusCode")),
+            status_text=to_str(data.get("statusText")),
             date=_parse_datetime(data.get("date")),
         )
 
@@ -177,46 +181,10 @@ class TaskStatus:
             else ()
         )
         return cls(
-            task_id=_str(data.get("taskId")),
-            channel=_str(data.get("channel")),
-            requested_count=_int(data.get("requestedCount")),
-            sent_count=_int(data.get("sentCount")),
-            failed_count=_int(data.get("failedCount")),
+            task_id=to_str(data.get("taskId")),
+            channel=to_str(data.get("channel")),
+            requested_count=to_int(data.get("requestedCount")),
+            sent_count=to_int(data.get("sentCount")),
+            failed_count=to_int(data.get("failedCount")),
             messages=messages,
         )
-
-
-def _int(value: object) -> int:
-    if isinstance(value, bool):
-        return 0
-    if isinstance(value, int):
-        return value
-    if isinstance(value, str):
-        try:
-            return int(value)
-        except ValueError:
-            return 0
-    return 0
-
-
-def _int_or_none(value: object) -> int | None:
-    return None if value is None else _int(value)
-
-
-def _str(value: object) -> str:
-    return value if isinstance(value, str) else ""
-
-
-def _str_tuple(value: object) -> tuple[str, ...]:
-    if isinstance(value, list):
-        return tuple(str(item) for item in value)
-    return ()
-
-
-def _parse_datetime(value: object) -> datetime | None:
-    if not isinstance(value, str) or not value:
-        return None
-    try:
-        return datetime.fromisoformat(value.replace("Z", "+00:00"))
-    except ValueError:
-        return None
