@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from importlib.metadata import PackageNotFoundError, version
+
 from onesms.async_client import AsyncClient
 from onesms.client import Client
 from onesms.enums import (
@@ -38,7 +40,10 @@ from onesms.webhooks import (
     verify_signature,
 )
 
-__version__ = "0.1.0"
+try:
+    __version__ = version("onesms")
+except PackageNotFoundError:  # running from a source tree without an install
+    __version__ = "0.0.0+unknown"
 
 __all__ = [
     "ApiPermissions",

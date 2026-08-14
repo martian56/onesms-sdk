@@ -1,4 +1,4 @@
-site_name: onesms-sdk
+site_name: onesms
 site_description: A typed Python client for the 1sms.az SMS API, with sync and async interfaces.
 site_url: https://martian56.github.io/onesms-sdk/
 repo_url: https://github.com/martian56/onesms-sdk

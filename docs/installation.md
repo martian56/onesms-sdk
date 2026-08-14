@@ -1,25 +1,33 @@
 # Installation
 
-onesms-sdk needs Python 3.10 or newer and depends only on
+onesms needs Python 3.10 or newer and depends only on
 [httpx](https://www.python-httpx.org/).
 
-## Install from the repository
+## Install from PyPI
 
 === "pip"
 
     ```bash
-    pip install git+https://github.com/martian56/onesms-sdk.git
+    pip install onesms
     ```
 
 === "uv"
 
     ```bash
-    uv add git+https://github.com/martian56/onesms-sdk.git
+    uv add onesms
     ```
 
 ## Pin a version
 
-To stay on a specific tag or commit, add it after the URL:
+To stay on a specific release, pin it:
+
+```bash
+pip install onesms==<version>
+```
+
+## Install the latest unreleased code
+
+To install straight from the repository, optionally at a tag or commit:
 
 ```bash
 pip install git+https://github.com/martian56/onesms-sdk.git@<tag-or-commit>
