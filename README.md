@@ -1,5 +1,6 @@
-# onesms-sdk
+# onesms
 
+[![PyPI](https://img.shields.io/pypi/v/onesms.svg)](https://pypi.org/project/onesms/)
 [![CI](https://github.com/martian56/onesms-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/martian56/onesms-sdk/actions/workflows/ci.yml)
 [![Docs](https://img.shields.io/badge/docs-mkdocs--material-teal.svg)](https://martian56.github.io/onesms-sdk/)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
@@ -30,16 +31,20 @@ Documentation: https://martian56.github.io/onesms-sdk/
 
 ## Installation
 
-Install directly from the repository:
-
 ```bash
-pip install git+https://github.com/martian56/onesms-sdk.git
+pip install onesms
 ```
 
 Or add it to a `uv` project:
 
 ```bash
-uv add git+https://github.com/martian56/onesms-sdk.git
+uv add onesms
+```
+
+To install the latest unreleased code, point at the repository instead:
+
+```bash
+pip install git+https://github.com/martian56/onesms-sdk.git
 ```
 
 ## Quickstart

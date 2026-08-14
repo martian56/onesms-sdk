@@ -1,4 +1,4 @@
-# onesms-sdk
+# onesms
 
 A Python client for the [1sms.az](https://1sms.az) SMS API. It gives you a small,
 typed interface for sending messages, checking delivery, and verifying webhooks, and

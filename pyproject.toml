@@ -1,5 +1,5 @@
 [project]
-name = "onesms-sdk"
+name = "onesms"
 version = "0.1.0"
 description = "Python client for the 1sms.az SMS API"
 readme = "README.md"
